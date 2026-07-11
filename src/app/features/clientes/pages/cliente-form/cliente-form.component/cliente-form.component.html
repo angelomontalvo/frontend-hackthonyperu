@@ -1,0 +1,99 @@
+<!-- cliente-form.component.html -->
+<div class="p-6 max-w-lg mx-auto text-white font-sans">
+  <h1 class="text-2xl font-bold mb-6">
+    {{ esEdicion ? 'Editar Cliente' : 'Nuevo Cliente' }}
+  </h1>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    class="border border-zinc-800 p-6 rounded-lg bg-transparent space-y-4"
+  >
+    <div class="grid grid-cols-3 gap-3">
+      <div class="space-y-1">
+        <label class="block text-sm font-medium text-zinc-300">Tipo doc.</label>
+        <select
+          formControlName="tipoDocumento"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        >
+          @for (tipo of tiposDocumento; track tipo) {
+            <option [value]="tipo" class="bg-zinc-900">{{ tipo }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-span-2 space-y-1">
+        <label class="block text-sm font-medium text-zinc-300">Número de documento</label>
+        <input
+          type="text"
+          formControlName="numeroDocumento"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        />
+        @if (form.get('numeroDocumento')?.invalid && form.get('numeroDocumento')?.touched) {
+          <p class="text-red-500 text-xs mt-1">El número de documento es obligatorio</p>
+        }
+      </div>
+    </div>
+
+    <div class="space-y-1">
+      <label class="block text-sm font-medium text-zinc-300">Nombre completo</label>
+      <input
+        type="text"
+        formControlName="nombreCompleto"
+        class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+      />
+      @if (form.get('nombreCompleto')?.invalid && form.get('nombreCompleto')?.touched) {
+        <p class="text-red-500 text-xs mt-1">El nombre es obligatorio</p>
+      }
+    </div>
+
+    <div class="space-y-1">
+      <label class="block text-sm font-medium text-zinc-300">Dirección</label>
+      <input
+        type="text"
+        formControlName="direccion"
+        class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+      />
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-1">
+        <label class="block text-sm font-medium text-zinc-300">Teléfono</label>
+        <input
+          type="text"
+          formControlName="telefono"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        />
+      </div>
+
+      <div class="space-y-1">
+        <label class="block text-sm font-medium text-zinc-300">Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <p class="text-red-500 text-xs mt-1">El email no es válido</p>
+        }
+      </div>
+    </div>
+
+    @if (errorMensaje()) {
+      <p class="text-red-500 text-sm">{{ errorMensaje() }}</p>
+    }
+
+    <div class="flex justify-end items-center gap-3 pt-2">
+      <a routerLink="/clientes" class="text-zinc-400 hover:text-white transition text-sm">
+        Cancelar
+      </a>
+      <button
+        type="submit"
+        [disabled]="cargando()"
+        class="bg-white text-black font-medium px-6 py-2 rounded-lg hover:bg-zinc-200 disabled:opacity-50 transition text-sm"
+      >
+        {{ cargando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

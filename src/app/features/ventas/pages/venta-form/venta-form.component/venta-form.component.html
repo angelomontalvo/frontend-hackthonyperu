@@ -1,0 +1,141 @@
+<!-- venta-form.component.html -->
+<div class="p-6 max-w-3xl mx-auto text-white font-sans">
+  <h1 class="text-2xl font-bold mb-6">Nueva Venta</h1>
+
+  <!-- Selección de cliente -->
+  <form [formGroup]="formVenta" class="border border-zinc-800 p-6 rounded-lg space-y-4 mb-6">
+    <div class="space-y-1">
+      <label class="block text-sm font-medium text-zinc-300">Cliente</label>
+      <select
+        formControlName="clienteId"
+        class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+      >
+        <option [value]="null" disabled class="bg-zinc-900">Seleccione un cliente</option>
+        @for (cliente of clientes(); track cliente.id) {
+          <option [value]="cliente.id" class="bg-zinc-900">
+            {{ cliente.nombreCompleto }} - {{ cliente.numeroDocumento }}
+          </option>
+        }
+      </select>
+      @if (formVenta.get('clienteId')?.invalid && formVenta.get('clienteId')?.touched) {
+        <p class="text-red-500 text-xs mt-1">Debe seleccionar un cliente</p>
+      }
+    </div>
+  </form>
+
+  <!-- Mini formulario para agregar producto al carrito -->
+  <form
+    [formGroup]="formAgregar"
+    (ngSubmit)="agregarAlCarrito()"
+    class="border border-zinc-800 p-6 rounded-lg space-y-4 mb-6"
+  >
+    <h2 class="text-sm font-medium text-zinc-300 mb-2">Agregar producto</h2>
+
+    <div class="flex gap-3">
+      <div class="flex-1 space-y-1">
+        <select
+          formControlName="productoId"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        >
+          <option [value]="null" disabled class="bg-zinc-900">Seleccione un producto</option>
+          @for (producto of productos(); track producto.id) {
+            <option [value]="producto.id" class="bg-zinc-900">
+              {{ producto.nombre }} - S/ {{ producto.precioVenta.toFixed(2) }} (Stock:
+              {{ producto.stock }})
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="w-24 space-y-1">
+        <input
+          type="number"
+          formControlName="cantidad"
+          min="1"
+          class="w-full px-3 py-2 bg-transparent border border-zinc-800 rounded-lg text-white focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition sm:text-sm"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="bg-white text-black font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 transition text-sm whitespace-nowrap"
+      >
+        Agregar
+      </button>
+    </div>
+  </form>
+
+  @if (errorMensaje()) {
+    <p class="text-red-500 text-sm mb-4">{{ errorMensaje() }}</p>
+  }
+
+  <!-- Carrito (lista de productos agregados) -->
+  <div class="border border-zinc-800 rounded-lg overflow-hidden mb-6">
+    @if (carrito().length === 0) {
+      <p class="text-zinc-500 text-sm p-4">Aún no has agregado productos.</p>
+    } @else {
+      <table class="min-w-full divide-y divide-zinc-800">
+        <thead class="bg-zinc-900">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-400 uppercase">
+              Producto
+            </th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">Precio</th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">
+              Cantidad
+            </th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">
+              Subtotal
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-medium text-zinc-400 uppercase">—</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          @for (item of carrito(); track item.productoId) {
+            <tr>
+              <td class="px-4 py-3 text-sm text-white">{{ item.productoNombre }}</td>
+              <td class="px-4 py-3 text-sm text-zinc-300 text-right">
+                S/ {{ item.precioUnitario.toFixed(2) }}
+              </td>
+              <td class="px-4 py-3 text-sm text-zinc-300 text-right">{{ item.cantidad }}</td>
+              <td class="px-4 py-3 text-sm text-white text-right">
+                S/ {{ (item.precioUnitario * item.cantidad).toFixed(2) }}
+              </td>
+              <td class="px-4 py-3 text-center">
+                <button
+                  (click)="quitarDelCarrito(item.productoId)"
+                  class="text-red-500 hover:text-red-400 transition text-sm"
+                >
+                  Quitar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot class="bg-zinc-900">
+          <tr>
+            <td colspan="3" class="px-4 py-3 text-sm font-medium text-zinc-300 text-right">
+              Total
+            </td>
+            <td class="px-4 py-3 text-base font-bold text-white text-right">
+              S/ {{ total().toFixed(2) }}
+            </td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    }
+  </div>
+
+  <!-- Acciones finales -->
+  <div class="flex justify-end items-center gap-3">
+    <a routerLink="/ventas" class="text-zinc-400 hover:text-white transition text-sm"> Cancelar </a>
+    <button
+      (click)="onSubmit()"
+      [disabled]="cargando() || carrito().length === 0"
+      class="bg-white text-black font-medium px-6 py-2 rounded-lg hover:bg-zinc-200 disabled:opacity-50 transition text-sm"
+    >
+      {{ cargando() ? 'Registrando...' : 'Registrar Venta' }}
+    </button>
+  </div>
+</div>

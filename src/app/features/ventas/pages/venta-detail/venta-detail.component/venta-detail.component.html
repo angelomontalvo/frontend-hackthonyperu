@@ -1,0 +1,68 @@
+<!-- venta-detail.component.html -->
+<div class="p-6 max-w-2xl mx-auto text-white font-sans">
+  @if (errorMensaje()) {
+    <p class="text-red-500 text-sm">{{ errorMensaje() }}</p>
+  } @else if (venta()) {
+    <div class="flex justify-between items-start mb-6">
+      <div>
+        <h1 class="text-2xl font-bold">{{ venta()!.serieCorrelativo }}</h1>
+        <p class="text-zinc-400 text-sm">{{ venta()!.fechaVenta | date: 'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+      <a routerLink="/ventas" class="text-zinc-400 hover:text-white transition text-sm"> Volver </a>
+    </div>
+
+    <div class="border border-zinc-800 rounded-lg p-6 mb-6 grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs text-zinc-500 uppercase">Cliente</p>
+        <p class="text-sm text-white">{{ venta()!.clienteNombre }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-zinc-500 uppercase">Vendedor</p>
+        <p class="text-sm text-white">{{ venta()!.usuarioNombre }}</p>
+      </div>
+    </div>
+
+    <div class="border border-zinc-800 rounded-lg overflow-hidden">
+      <table class="min-w-full divide-y divide-zinc-800">
+        <thead class="bg-zinc-900">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-400 uppercase">
+              Producto
+            </th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">Precio</th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">
+              Cantidad
+            </th>
+            <th class="px-4 py-3 text-right text-xs font-medium text-zinc-400 uppercase">
+              Subtotal
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          @for (detalle of venta()!.detalles; track detalle.id) {
+            <tr>
+              <td class="px-4 py-3 text-sm text-white">{{ detalle.productoNombre }}</td>
+              <td class="px-4 py-3 text-sm text-zinc-300 text-right">
+                S/ {{ detalle.precioUnitario.toFixed(2) }}
+              </td>
+              <td class="px-4 py-3 text-sm text-zinc-300 text-right">{{ detalle.cantidad }}</td>
+              <td class="px-4 py-3 text-sm text-white text-right">
+                S/ {{ detalle.subtotal.toFixed(2) }}
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot class="bg-zinc-900">
+          <tr>
+            <td colspan="3" class="px-4 py-3 text-sm font-medium text-zinc-300 text-right">
+              Total
+            </td>
+            <td class="px-4 py-3 text-base font-bold text-white text-right">
+              S/ {{ venta()!.total.toFixed(2) }}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  }
+</div>

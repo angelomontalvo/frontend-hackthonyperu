@@ -1,0 +1,60 @@
+<!-- rol-list.component.html -->
+<div class="p-6 text-white font-sans">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Roles</h1>
+    <a
+      routerLink="/roles/nuevo"
+      class="bg-white text-black font-medium px-4 py-2 rounded-lg hover:bg-zinc-200 transition text-sm"
+    >
+      + Nuevo Rol
+    </a>
+  </div>
+
+  @if (errorMensaje()) {
+    <p class="text-red-500 text-sm mb-4">{{ errorMensaje() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="text-zinc-500 text-sm">Cargando roles...</p>
+  } @else if (roles().length === 0) {
+    <p class="text-zinc-500 text-sm">No hay roles registrados.</p>
+  } @else {
+    <div class="border border-zinc-800 rounded-lg overflow-hidden">
+      <table class="min-w-full divide-y divide-zinc-800">
+        <thead class="bg-zinc-900">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-400 uppercase">Nombre</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-400 uppercase">
+              Descripción
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-medium text-zinc-400 uppercase">
+              Acciones
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          @for (rol of roles(); track rol.id) {
+            <tr class="hover:bg-zinc-900/50">
+              <td class="px-4 py-3 text-sm text-white font-medium">{{ rol.nombre }}</td>
+              <td class="px-4 py-3 text-sm text-zinc-300">{{ rol.descripcion || '—' }}</td>
+              <td class="px-4 py-3 text-center space-x-3">
+                <a
+                  [routerLink]="['/roles/editar', rol.id]"
+                  class="text-zinc-300 hover:text-white transition text-sm"
+                >
+                  Editar
+                </a>
+                <button
+                  (click)="eliminar(rol)"
+                  class="text-red-500 hover:text-red-400 transition text-sm"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
