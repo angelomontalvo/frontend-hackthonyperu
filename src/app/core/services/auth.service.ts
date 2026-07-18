@@ -10,7 +10,7 @@ import { LoginRequest, LoginResponse } from '../models/auth.model';
 export class AuthService {
   private http = inject(HttpClient);
   private tokenStorage = inject(TokenStorageService);
-  private baseUrl = 'http://localhost:8081/api/auth';
+  private baseUrl = '/api/auth';
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http
