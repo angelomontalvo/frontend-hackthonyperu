@@ -1,13 +1,14 @@
 // features/roles/services/rol.service.ts
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { Observable } from 'rxjs';
 import { Rol, RolRequest } from '../models/rol.model';
 
 @Injectable({ providedIn: 'root' })
 export class RolService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8081/api/roles';
+  private baseUrl = `${environment.apiUrl}/api/roles`;
 
   listar(): Observable<Rol[]> {
     return this.http.get<Rol[]>(this.baseUrl);

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { TokenStorageService } from './token-storage.service';
+import { environment } from '../../../environments/environment';
 import { Observable, tap } from 'rxjs';
 import { LoginRequest, LoginResponse } from '../models/auth.model';
 
@@ -10,7 +11,7 @@ import { LoginRequest, LoginResponse } from '../models/auth.model';
 export class AuthService {
   private http = inject(HttpClient);
   private tokenStorage = inject(TokenStorageService);
-  private baseUrl = '/api/auth';
+  private baseUrl = `${environment.apiUrl}/api/auth`;
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http

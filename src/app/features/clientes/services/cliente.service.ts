@@ -1,13 +1,14 @@
 // features/clientes/services/cliente.service.ts
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { Observable } from 'rxjs';
 import { Cliente, ClienteRequest } from '../models/cliente.model';
 
 @Injectable({ providedIn: 'root' })
 export class ClienteService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8081/api/clientes';
+  private baseUrl = `${environment.apiUrl}/api/clientes`;
 
   listar(): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(this.baseUrl);

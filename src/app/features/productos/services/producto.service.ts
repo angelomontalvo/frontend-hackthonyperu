@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { Observable } from 'rxjs';
 import { Producto, ProductoRequest } from '../models/producto.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProductoService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8081/api/productos';
+  private baseUrl = `${environment.apiUrl}/api/productos`;
 
   listar(): Observable<Producto[]> {
     return this.http.get<Producto[]>(this.baseUrl);
